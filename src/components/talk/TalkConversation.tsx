@@ -15,6 +15,7 @@ import { matchQuestion } from "@/lib/talk/match";
 import { logUnmatchedQuestion } from "@/app/actions/talk";
 import { pick } from "@/lib/content";
 import { cn } from "@/lib/cn";
+import { ProximityGroup } from "@/components/ui/Proximity";
 import { VideoStage } from "./VideoStage";
 import { MicButton } from "./MicButton";
 
@@ -134,21 +135,28 @@ export function TalkConversation() {
                 ? tTopics(activeTopic)
                 : t("nextQuestions")}
           </p>
-          <div className="flex flex-wrap gap-2">
+          <ProximityGroup
+            className="flex flex-wrap gap-2"
+            radius={130}
+            scale={0.16}
+            lift={3}
+            dim={0.08}
+          >
             {suggestions.map((id) => {
               const n = getTalkNode(id);
               if (!n) return null;
               return (
-                <button
-                  key={id}
-                  onClick={() => goTo(id, pick(n.label, locale))}
-                  className="rounded-full border border-sand-300 bg-sand-50 px-3.5 py-2 text-sm text-ink-soft shadow-sm transition-all hover:-translate-y-0.5 hover:border-teal hover:text-teal-dark"
-                >
-                  {pick(n.label, locale)}
-                </button>
+                <span key={id} data-prox className="prox-item inline-flex">
+                  <button
+                    onClick={() => goTo(id, pick(n.label, locale))}
+                    className="rounded-full border border-sand-300 bg-sand-50 px-3.5 py-2 text-sm text-ink-soft shadow-sm transition-colors hover:border-teal hover:text-teal-dark"
+                  >
+                    {pick(n.label, locale)}
+                  </button>
+                </span>
               );
             })}
-          </div>
+          </ProximityGroup>
         </div>
 
         {/* Topic tabs */}

@@ -2,6 +2,7 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { DestinationCard } from "@/components/ui/DestinationCard";
+import { ProximityGroup } from "@/components/ui/Proximity";
 import { UzbekistanMap } from "@/components/illustrations/UzbekistanMap";
 import { destinations } from "@/content/destinations";
 
@@ -25,13 +26,17 @@ export default async function DestinationsPage({
           </div>
         </div>
 
-        <Stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {destinations.map((d) => (
-            <StaggerItem key={d.slug}>
-              <DestinationCard destination={d} locale={locale} />
-            </StaggerItem>
-          ))}
-        </Stagger>
+        <ProximityGroup>
+          <Stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {destinations.map((d) => (
+              <StaggerItem key={d.slug}>
+                <div data-prox className="prox-item h-full">
+                  <DestinationCard destination={d} locale={locale} />
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </ProximityGroup>
       </section>
     </>
   );

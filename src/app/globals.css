@@ -77,6 +77,14 @@
   .link-underline:hover {
     background-size: 100% 2px;
   }
+
+  /* Smoothing for cursor-proximity items (see components/ui/Proximity). */
+  .prox-item {
+    transition:
+      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.2s ease;
+    will-change: transform;
+  }
 }
 
 /* Respect users who prefer reduced motion: neutralise transforms/animations. */

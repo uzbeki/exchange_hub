@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { TourCard } from "@/components/ui/TourCard";
+import { ProximityGroup } from "@/components/ui/Proximity";
 import { ButtonLink } from "@/components/ui/Button";
 import { tours } from "@/content/tours";
 
@@ -21,13 +22,17 @@ export function FeaturedToursSection({ locale }: { locale: string }) {
           </ButtonLink>
         </div>
 
-        <Stagger className="mt-10 grid gap-6 md:grid-cols-3">
-          {shown.map((tour) => (
-            <StaggerItem key={tour.slug}>
-              <TourCard tour={tour} locale={locale} />
-            </StaggerItem>
-          ))}
-        </Stagger>
+        <ProximityGroup>
+          <Stagger className="mt-10 grid gap-6 md:grid-cols-3">
+            {shown.map((tour) => (
+              <StaggerItem key={tour.slug}>
+                <div data-prox className="prox-item h-full">
+                  <TourCard tour={tour} locale={locale} />
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </ProximityGroup>
       </div>
     </section>
   );
