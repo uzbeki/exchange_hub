@@ -1,0 +1,57 @@
+// SQLite keeps the whole database in a single file — perfect for a low-volume
+// inquiry site running on a persistent VPS. The file path comes from DATABASE_URL.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum InquiryType {
+  CONTACT
+  BOOKING
+}
+
+enum InquiryStatus {
+  NEW
+  READ
+  REPLIED
+  ARCHIVED
+}
+
+// One model serves both the general contact form and per-tour booking requests.
+model Inquiry {
+  id        String        @id @default(cuid())
+  type      InquiryType   @default(CONTACT)
+  status    InquiryStatus @default(NEW)
+  name      String
+  email     String
+  phone     String?
+  locale    String        @default("en")
+  // Booking-specific (nullable for plain contact messages)
+  tourSlug  String?
+  startDate String? // free-form / approximate, stored as given
+  groupSize Int?
+  language  String? // preferred guiding language: "en" | "ja"
+  message   String
+  source    String? // which page/section the submission came from
+  createdAt DateTime      @default(now())
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+// Logs voice/typed questions in the Talk feature that found no matching answer
+// video, so the guide knows exactly which clips are worth recording next.
+model UnmatchedQuestion {
+  id        String   @id @default(cuid())
+  text      String
+  locale    String   @default("en")
+  count     Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([createdAt])
+}

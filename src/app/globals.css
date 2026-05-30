@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/* ----------------------------------------------------------------------------
+   Design tokens — a warm "Silk Road" palette: sand paper, ink, Bukhara teal,
+   Samarkand blue and desert gold. Fonts are wired to next/font CSS variables.
+---------------------------------------------------------------------------- */
+@theme {
+  --color-sand-50: #faf9f6;
+  --color-sand-100: #f6f5f1;
+  --color-sand-200: #ece9e1;
+  --color-sand-300: #ddd8cb;
+
+  --color-ink: #1c1917;
+  --color-ink-soft: #44403c;
+  --color-muted: #78716c;
+
+  --color-teal: #0d9488;
+  --color-teal-dark: #0f766e;
+  --color-blue: #2563eb;
+  --color-gold: #d97706;
+  --color-clay: #c2410c;
+
+  --font-display: var(--font-fraunces), var(--font-noto), serif;
+  --font-sans: var(--font-inter), var(--font-noto), system-ui, sans-serif;
+
+  --radius-xl2: 1.25rem;
+
+  --shadow-soft: 0 10px 40px -12px rgba(28, 25, 23, 0.18);
+  --shadow-lift: 0 24px 60px -20px rgba(28, 25, 23, 0.28);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-sand-100);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-teal) 25%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* Subtle Islamic-geometry star grid used as a section texture. */
+  .pattern-stars {
+    background-image: url("/illustrations/pattern-stars.svg");
+    background-size: 64px 64px;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  /* Animated gradient underline for links/headings. */
+  .link-underline {
+    background-image: linear-gradient(var(--color-teal), var(--color-teal));
+    background-size: 0% 2px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s ease;
+  }
+  .link-underline:hover {
+    background-size: 100% 2px;
+  }
+}
+
+/* Respect users who prefer reduced motion: neutralise transforms/animations. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

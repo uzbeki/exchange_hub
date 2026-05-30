@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      # SQLite lives on a named volume so data survives rebuilds/restarts.
+      DATABASE_URL: "file:/app/data/prod.db"
+      NODE_ENV: "production"
+    volumes:
+      - tg_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  tg_data:

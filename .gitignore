@@ -1,0 +1,32 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# production
+/build
+
+# database (SQLite) — never commit real data
+*.db
+*.db-journal
+/prisma/dev.db
+/prisma/*.db
+
+# env
+.env
+.env*.local
+
+# misc
+.DS_Store
+*.pem
+/coverage
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.vscode/*
+!.vscode/extensions.json
